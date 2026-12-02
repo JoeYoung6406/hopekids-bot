@@ -120,7 +120,9 @@ def fetch_month_support(date_str):
         try:
             resp = requests.get(
                 f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq",
-                params={"tqx": "out:csv", "sheet": name},
+                # headers=1：固定第一列是表頭。不指定的話 gviz 會自己猜表頭列數，
+                # 猜成 2 列時會把「支持夥伴」和第一週的名字黏成同一格，就對不到欄位
+                params={"tqx": "out:csv", "sheet": name, "headers": 1},
                 timeout=30,
             )
         except requests.RequestException:
@@ -142,8 +144,9 @@ def parse_month_support(rows, date_pat):
     header_i = col_support = col_date = None
     for i, row in enumerate(rows):
         cells = [(c or "").strip() for c in row]
-        if "支持夥伴" in cells:
-            header_i, col_support = i, cells.index("支持夥伴")
+        hits = [j for j, c in enumerate(cells) if c.startswith("支持夥伴")]
+        if hits:
+            header_i, col_support = i, hits[0]
             for j, c in enumerate(cells):
                 if "日期" in c:
                     col_date = j
