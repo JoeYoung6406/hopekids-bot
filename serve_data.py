@@ -5,7 +5,8 @@
 - 01 排班主控：本週主日日期，以及每個任務的時間、階段、服事環節、崗位、夥伴 1–6、工作指引。
   這是唯一的人員指派來源；02 現場總覽、08 主日時段、09 手機流程、10 夥伴任務都是從它算出來的。
 - 06 夥伴名單：網頁上可以點選的名字；B 欄「別名」可填月份班表裡的寫法（例如 Abby 填 Ab）。
-- 月份班表（2701 班表、十二月 班表…）：本週、下週、下下週的月份排班。
+- 月份班表（2701 班表、十二月 班表…）：從本週起，這個月剩下的每一週，加上下個月分頁裡的每一週
+  （下個月的分頁建好了就整個月都列出來；至少列本週、下週、下下週）。
 
 push_weekly.py 每週三推播時呼叫 build()，同時把結果寫成 data/serve.json；
 網站的服事表頁（hopekids-tc/serve/）直接讀這個檔，所以網頁跟 LINE 推播永遠是同一份資料。
@@ -269,11 +270,19 @@ def month_header(rows):
     return None
 
 
-def parse_month_week(rows, day, names):
-    """在月份班表裡找 day 那一週，整理成 {label, scripture, shared, groups}；找不到回傳 None。"""
+def _cell(row, j):
+    return row[j] if j is not None and j < len(row) else ""
+
+
+def parse_month_weeks(rows, names, year, month):
+    """把一整個月份班表切成一週一段，回傳 [(日期, {label, scripture, shared, groups})]。
+
+    日期欄寫成「第四週 12/27」；認不得日期的段落略過。year/month 是這個分頁代表的月份，
+    用來補上年份（例如一月分頁裡出現 12/27 就算前一年）。
+    """
     hi = month_header(rows)
     if hi is None:
-        return None
+        return []
     head = rows[hi]
     # 合併儲存格的表頭（例如「開場/破冰敬拜」橫跨兩欄）：右邊那欄沿用左邊的名稱
     labels = []
@@ -284,35 +293,43 @@ def parse_month_week(rows, day, names):
     c_bible = labels.index("聖經") if "聖經" in labels else None
     skip_cols = {c_class, c_date, c_bible}
 
-    def cell(row, j):
-        return row[j] if j is not None and j < len(row) else ""
-
     # 依日期欄切成一週一段（日期在每週第一列，同一週其他班別的日期欄是空的）
-    weeks, cur = [], None
+    blocks, cur = [], None
     for row in rows[hi + 1:]:
         if not any(row):
             cur = None
             continue
-        if cell(row, c_date):
+        if _cell(row, c_date):
             cur = [row]
-            weeks.append(cur)
+            blocks.append(cur)
         elif cur is not None and len(cur) < 4:
             cur.append(row)
 
     per_class = {labels[j] for j in range(len(labels))
                  if labels[j] and any(h in labels[j] for h in PER_CLASS_HINTS)}
-    for wk in weeks:
+    for wk in blocks:
         for row in wk[1:]:
-            per_class |= {labels[j] for j in range(len(labels)) if labels[j] and cell(row, j)}
+            per_class |= {labels[j] for j in range(len(labels)) if labels[j] and _cell(row, j)}
 
-    pat = re.compile(rf"(?<!\d)0?{day.month}/0?{day.day}(?!\d)")
-    for wk in weeks:
+    def role_list(pairs):
+        return [{"role": k, "text": "、".join(v), "people": names.split("\n".join(v))}
+                for k, v in pairs.items()]
+
+    out = []
+    for wk in blocks:
         first = wk[0]
-        if not pat.search(cell(first, c_date).replace("\n", " ")):
+        m = re.search(r"(?<!\d)(\d{1,2})\s*/\s*(\d{1,2})(?!\d)", _cell(first, c_date))
+        if not m:
+            continue
+        mm, dd = int(m.group(1)), int(m.group(2))
+        yy = year + (1 if month == 12 and mm == 1 else -1 if month == 1 and mm == 12 else 0)
+        try:
+            day = dt.date(yy, mm, dd)
+        except ValueError:
             continue
         week = {
-            "label": re.sub(r"\s+", " ", cell(first, c_date)),
-            "scripture": cell(first, c_bible),
+            "label": re.sub(r"\s+", " ", _cell(first, c_date)),
+            "scripture": _cell(first, c_bible),
             "slides": "",
             "shared": [],
             "groups": [],
@@ -321,38 +338,41 @@ def parse_month_week(rows, day, names):
         for j, label in enumerate(labels):
             if j in skip_cols or not label or label in per_class:
                 continue
-            val = cell(first, j)
+            val = _cell(first, j)
             if not val:
                 continue
             if "投影片" in label and val.startswith("http"):
                 week["slides"] = val
                 continue
             shared.setdefault(label, []).append(val)
-        week["shared"] = [{"role": k, "text": "、".join(v), "people": names.split("\n".join(v))}
-                          for k, v in shared.items()]
+        week["shared"] = role_list(shared)
         for row in wk:
             roles = {}
             for j, label in enumerate(labels):
-                if label in per_class and j not in skip_cols and cell(row, j):
-                    roles.setdefault(label, []).append(cell(row, j))
-            week["groups"].append({
-                "label": cell(row, c_class),
-                "roles": [{"role": k, "text": "、".join(v), "people": names.split("\n".join(v))}
-                          for k, v in roles.items()],
-            })
-        return week
-    return None
+                if label in per_class and j not in skip_cols and _cell(row, j):
+                    roles.setdefault(label, []).append(_cell(row, j))
+            week["groups"].append({"label": _cell(row, c_class), "roles": role_list(roles)})
+        out.append((day, week))
+    return out
 
 
-def load_week(day, names, cache):
-    for tab in month_tab_names(day.year, day.month):
+def load_month(year, month, names, cache):
+    """找 year/month 的月份班表分頁，回傳 (分頁名稱, [(日期, 週資料)])；找不到回傳 (None, [])。
+
+    驗證：表頭對、有這個月的日期，而且大部分日期是星期日——
+    去年同名的舊分頁（例如隱藏的 01月班表）日期會落在別的星期幾，就會被排除。
+    """
+    for tab in month_tab_names(year, month):
         if tab not in cache:
             cache[tab] = gviz_tab(tab, headers=1) or []
-        week = parse_month_week(cache[tab], day, names)
-        if week:
-            week["tab"] = tab
-            return week
-    return None
+        weeks = parse_month_weeks(cache[tab], names, year, month)
+        if not weeks:
+            continue
+        sundays = sum(1 for d, _ in weeks if d.weekday() == 6)
+        in_month = any(d.year == year and d.month == month for d, _ in weeks)
+        if in_month and sundays * 2 >= len(weeks):
+            return tab, weeks
+    return None, []
 
 
 # ---------------------------------------------------------------- 組合
@@ -367,12 +387,24 @@ def build(now=None):
     for t in tasks:                       # 主控表是下拉選單，通常已是正式名字；保險起見也對一次
         t["people"] = uniq(names.canon(p) for p in t["people"])
 
-    cache, weeks = {}, []
-    for i, when in enumerate(WHEN):
-        day = service_date + dt.timedelta(days=7 * i)
-        week = load_week(day, names, cache)
-        print(f"[月份班表] {when} {fmt_date(day)}："
-              + (f"取自「{week['tab']}」" if week else "找不到"))
+    # 月份班表：這個月從本週起剩下的每一週＋下個月分頁裡的每一週（下個月排好了就整個月都列）。
+    # 至少保留本週、下週、下下週三格，還沒排的那週顯示「還沒排好」。
+    cache, by_day = {}, {}
+    y, m = service_date.year, service_date.month
+    for yy, mm in ((y, m), (y + (m == 12), m % 12 + 1)):
+        tab, month_weeks = load_month(yy, mm, names, cache)
+        kept = [(d, w) for d, w in month_weeks if d >= service_date]
+        print(f"[月份班表] {yy}/{mm:02d}："
+              + (f"取自「{tab}」，列出 {len(kept)} 週" if tab else "找不到分頁"))
+        for d, w in kept:
+            by_day.setdefault(d, {**w, "tab": tab})
+    for i in range(len(WHEN)):
+        by_day.setdefault(service_date + dt.timedelta(days=7 * i), None)
+    weeks = []
+    for day in sorted(by_day):
+        diff = (day - service_date).days
+        when = WHEN[diff // 7] if diff % 7 == 0 and diff // 7 < len(WHEN) else ""
+        week = by_day[day]
         weeks.append({"when": when, "date": fmt_date(day),
                       "weekday": WEEKDAYS[day.weekday()], "found": bool(week), **(week or {})})
 

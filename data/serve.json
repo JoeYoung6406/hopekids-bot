@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T23:50:34+08:00",
+ "generated_at": "2026-12-24T00:27:46+08:00",
  "date": "2026/12/27",
  "weekday": "日",
  "rally": "08:00",
@@ -539,7 +539,9 @@
   "Amy"
  ],
  "extra_names": [
-  "Tina"
+  "Tina",
+  "Yabu",
+  "Snuuy"
  ],
  "weeks": [
   {
@@ -832,6 +834,285 @@
         "思涵",
         "秀秀",
         "小天"
+       ]
+      }
+     ]
+    }
+   ],
+   "tab": "2701 班表"
+  },
+  {
+   "when": "",
+   "date": "2027/01/17",
+   "weekday": "日",
+   "found": true,
+   "label": "第三週 01/17",
+   "scripture": "創世記 2:4–24",
+   "slides": "",
+   "shared": [
+    {
+     "role": "Lead",
+     "text": "Iwan",
+     "people": [
+      "Iwan"
+     ]
+    },
+    {
+     "role": "Gatekeeper",
+     "text": "Tina",
+     "people": [
+      "Tina"
+     ]
+    },
+    {
+     "role": "開場/破冰敬拜",
+     "text": "joe",
+     "people": [
+      "Joe"
+     ]
+    },
+    {
+     "role": "奉獻",
+     "text": "Iwan",
+     "people": [
+      "Iwan"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "label": "大班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "Ab",
+       "people": [
+        "Abby"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "Cindy",
+       "people": [
+        "Cindy"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "joe",
+       "people": [
+        "Joe"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "小班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "佳霓",
+       "people": [
+        "佳霓"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "秀秀",
+       "people": [
+        "秀秀"
+       ]
+      }
+     ]
+    }
+   ],
+   "tab": "2701 班表"
+  },
+  {
+   "when": "",
+   "date": "2027/01/24",
+   "weekday": "日",
+   "found": true,
+   "label": "第四週 01/24",
+   "scripture": "創世記 2:15-17; 3:1-24",
+   "slides": "",
+   "shared": [
+    {
+     "role": "Lead",
+     "text": "嘉柔",
+     "people": [
+      "嘉柔"
+     ]
+    },
+    {
+     "role": "Gatekeeper",
+     "text": "幸典",
+     "people": [
+      "幸典"
+     ]
+    },
+    {
+     "role": "開場/破冰敬拜",
+     "text": "奕瑄",
+     "people": [
+      "奕瑄"
+     ]
+    },
+    {
+     "role": "奉獻",
+     "text": "Iwan",
+     "people": [
+      "Iwan"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "label": "大班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "阿雯",
+       "people": [
+        "阿雯"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "泡芙",
+       "people": [
+        "泡芙"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "Anita",
+       "people": [
+        "Anita"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "小班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "辰翰",
+       "people": [
+        "辰翰"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "思涵",
+       "people": [
+        "思涵"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "奕瑄、嘉柔",
+       "people": [
+        "奕瑄",
+        "嘉柔"
+       ]
+      }
+     ]
+    }
+   ],
+   "tab": "2701 班表"
+  },
+  {
+   "when": "",
+   "date": "2027/01/31",
+   "weekday": "日",
+   "found": true,
+   "label": "第五週 01/31",
+   "scripture": "創4:1-16",
+   "slides": "",
+   "shared": [
+    {
+     "role": "Lead",
+     "text": "奕瑄",
+     "people": [
+      "奕瑄"
+     ]
+    },
+    {
+     "role": "Gatekeeper",
+     "text": "Yabu",
+     "people": [
+      "Yabu"
+     ]
+    },
+    {
+     "role": "開場/破冰敬拜",
+     "text": "Deborah\nSnuuy",
+     "people": [
+      "Deborah",
+      "Snuuy"
+     ]
+    },
+    {
+     "role": "奉獻",
+     "text": "奕瑄",
+     "people": [
+      "奕瑄"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "label": "大班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "佳霓",
+       "people": [
+        "佳霓"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "joe",
+       "people": [
+        "Joe"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "小天",
+       "people": [
+        "小天"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "小班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "嘉柔",
+       "people": [
+        "嘉柔"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "秀秀",
+       "people": [
+        "秀秀"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "奕瑄、Deborah\nSnuuy",
+       "people": [
+        "奕瑄",
+        "Deborah",
+        "Snuuy"
        ]
       }
      ]
