@@ -1,9 +1,22 @@
 # Hope Kids Bot
 
-每週六晚上 20:00（台北時間）自動抓取「當週服事表」Google 試算表，
-排成 Hope Kids 品牌風格的 Flex 卡片，推播到 LINE 服事群組。
+每週三 10:00（台北時間，由 Cloudflare Worker 準時觸發）從 Google 試算表「TC Hope Kids 班表」的
+「01 排班主控」與月份班表抓本週服事，排成 Hope Kids 品牌風格的 Flex 卡片推播到 LINE 服事群組，
+同時更新網站的服事表頁 <https://joeyoung6406.github.io/hopekids-tc/serve/>。
 
 訊息以官方帳號「**Hope Kids Bot**」的名稱與頭像顯示。
+
+## 網站服事表（hopekids-tc/serve/）
+
+- 每次推播時，`serve_data.py` 把主控表＋月份班表整理成 `data/serve.json`，
+  workflow 的「Record send log」步驟會跟 SEND_LOG.md 一起 commit。
+- 網站頁面直接讀 `https://raw.githubusercontent.com/JoeYoung6406/hopekids-bot/main/data/serve.json`，
+  所以這個 repo 要維持**公開**；網頁內容永遠跟 LINE 卡片是同一份資料（週三 10:00 才換新的一週）。
+- 夥伴在頁面上選自己的名字，就能看到自己的時間表（10 夥伴任務）、每個環節的細流
+  （02 現場總覽／09 手機流程）、主日時段快覽（08 主日時段），以及本週、下週、下下週的月份班表。
+- 主控表的「主責備註／待確認」欄是內部用的，不會寫進網頁資料。
+- 停發日（`skip_dates.txt`）、測試 broadcast 都不會更新網頁。
+- 本機預覽：`python serve_data.py`（印出整理結果並寫到 `data/serve.json`）。
 
 ## 一次性設定步驟
 
@@ -90,8 +103,16 @@ LINE 群組把 B 移出、把 A 邀回來（A 回到同一個群組，原本的 
   加上日期（台北 `YYYY-MM-DD`）和卡片。那天 10:00 的每週服事表推播會把卡片一起帶上，
   同一則推播最多 5 張、只算一則額度。**只有週三有效**（只有服事表推播會附上）。
   預覽：`python notices.py 2026-11-11`。通知卡被 LINE 退回時會改成只發服事表，Actions log 會印出警告。
-- **發送時間**：改 `.github/workflows/weekly.yml` 的 cron（注意是 UTC，台北時間減 8 小時）
-- **顯示的崗位**：改 `push_weekly.py` 開頭的 `ROLES` 清單
+- **發送時間**：由 Cloudflare Worker 的 Cron Trigger 決定（見 `worker/README.md`），
+  `weekly.yml` 只保留 `workflow_dispatch`
+- **顯示的崗位**：改 `push_weekly.py` 開頭的 `CARD_ROLES`。每一列用主控表「崗位／角色」欄的關鍵字對應，
+  同一崗位前置作業和主日時段都有時取主日時段那一列；主控表這週沒有的崗位就不顯示（例如破冰取消了）。
+  支持夥伴不在主控表，取自月份班表。
 - **Bot 名稱／頭像**：在 LINE Official Account Manager 的帳號設定裡改
-- **資料來源**：試算表需維持「知道連結的使用者可檢視」，且「當週服事表」分頁
-  的日期格式為 `日期：YYYY/MM/DD`、崗位格式為 `崗位：名字`
+- **資料來源**：試算表需維持「知道連結的使用者可檢視」。
+  - 「01 排班主控」：用分頁 gid 讀（`serve_data.py` 的 `MASTER_TAB`）。表頭要有「任務碼、時間、階段、
+    服事環節、崗位／角色、夥伴 1–6、詳細工作指引」，上方要有「服事日期」那一格。分頁重建、gid 變了要改這裡。
+  - 「06 夥伴名單」：網頁上可點選的名字；B 欄「別名」可填月份班表裡的寫法（例如 Abby 那列填 `Ab`）。
+  - 月份班表：依序找 `2701 班表`／`2701班表`／`一月 班表`／`一月班表`／`1月班表`／`01月班表`
+    這些名字，並用表頭（大／小班、日期、支持夥伴）和當週日期驗證抓對了分頁。
+  - 讀不到主控表時這次不發服事表，GitHub Actions 會標成失敗並寄信。

@@ -1,0 +1,843 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-23T23:50:34+08:00",
+ "date": "2026/12/27",
+ "weekday": "日",
+ "rally": "08:00",
+ "tasks": [
+  {
+   "id": "T01",
+   "time": "07:45–08:00",
+   "start": "07:45",
+   "end": "08:00",
+   "phase": "前置作業",
+   "segment": "提早預備",
+   "role": "全體",
+   "people": [],
+   "all": true,
+   "guide": "幫忙當日服事的所有人拿名牌及早餐",
+   "status": "全體"
+  },
+  {
+   "id": "T02",
+   "time": "08:00–08:10",
+   "start": "08:00",
+   "end": "08:10",
+   "phase": "前置作業",
+   "segment": "Rally",
+   "role": "全體",
+   "people": [],
+   "all": true,
+   "guide": "請於 08:00 準時到 Main Hall 集合",
+   "status": "全體"
+  },
+  {
+   "id": "T03",
+   "time": "08:10–08:20",
+   "start": "08:10",
+   "end": "08:20",
+   "phase": "前置作業",
+   "segment": "場佈與備物",
+   "role": "環境",
+   "people": [
+    "秀秀"
+   ],
+   "all": false,
+   "guide": "1. 整理環境與掃地",
+   "status": "已安排"
+  },
+  {
+   "id": "T04",
+   "time": "08:10–08:20",
+   "start": "08:10",
+   "end": "08:20",
+   "phase": "前置作業",
+   "segment": "場佈與備物",
+   "role": "環境",
+   "people": [
+    "嘉柔"
+   ],
+   "all": false,
+   "guide": "2. 確認廁所清潔與垃圾桶（需有垃圾袋）",
+   "status": "已安排"
+  },
+  {
+   "id": "T05",
+   "time": "08:10–08:20",
+   "start": "08:10",
+   "end": "08:20",
+   "phase": "前置作業",
+   "segment": "場佈與備物",
+   "role": "場佈",
+   "people": [
+    "Cody",
+    "Peter",
+    "育慈"
+   ],
+   "all": false,
+   "guide": "3. 協助佈置環境、放置桌椅\n大班：4 張桌子＋20 張椅子（椅子需 3 種顏色且排好 3 隊，大班教室）\n小班：5 張桌子＋30 張椅子（小班教室）",
+   "status": "已安排"
+  },
+  {
+   "id": "T06",
+   "time": "08:10–08:20",
+   "start": "08:10",
+   "end": "08:20",
+   "phase": "前置作業",
+   "segment": "場佈與備物",
+   "role": "物資",
+   "people": [
+    "Abby",
+    "佳霓"
+   ],
+   "all": false,
+   "guide": "4. 拿出玩具與書籍",
+   "status": "已安排"
+  },
+  {
+   "id": "T07",
+   "time": "08:10–08:20",
+   "start": "08:10",
+   "end": "08:20",
+   "phase": "前置作業",
+   "segment": "場佈與備物",
+   "role": "設備",
+   "people": [
+    "辰翰"
+   ],
+   "all": false,
+   "guide": "5. 確認電腦與麥克風",
+   "status": "已安排"
+  },
+  {
+   "id": "T08",
+   "time": "08:10–08:20",
+   "start": "08:10",
+   "end": "08:20",
+   "phase": "前置作業",
+   "segment": "場佈與備物",
+   "role": "Gatekeeper",
+   "people": [
+    "幸典"
+   ],
+   "all": false,
+   "guide": "6. Gatekeeper 預備報到桌",
+   "status": "已安排"
+  },
+  {
+   "id": "T09",
+   "time": "08:20–08:40",
+   "start": "08:20",
+   "end": "08:40",
+   "phase": "前置作業",
+   "segment": "流程排練",
+   "role": "大班勞作",
+   "people": [
+    "育慈"
+   ],
+   "all": false,
+   "guide": "勞作備物與講解（勞作負責人須向當天團隊的人講解勞作步驟與注意事項）",
+   "status": "已安排"
+  },
+  {
+   "id": "T10",
+   "time": "08:20–08:40",
+   "start": "08:20",
+   "end": "08:40",
+   "phase": "前置作業",
+   "segment": "流程排練",
+   "role": "小班勞作",
+   "people": [
+    "秀秀"
+   ],
+   "all": false,
+   "guide": "勞作備物與講解（勞作負責人須向當天團隊的人講解勞作步驟與注意事項）",
+   "status": "已安排"
+  },
+  {
+   "id": "T11",
+   "time": "08:20–08:40",
+   "start": "08:20",
+   "end": "08:40",
+   "phase": "前置作業",
+   "segment": "流程排練",
+   "role": "大班故事",
+   "people": [
+    "Abby"
+   ],
+   "all": false,
+   "guide": "故事負責人與當班夥伴來講述今日內容",
+   "status": "已安排"
+  },
+  {
+   "id": "T12",
+   "time": "08:20–08:40",
+   "start": "08:20",
+   "end": "08:40",
+   "phase": "前置作業",
+   "segment": "流程排練",
+   "role": "小班故事",
+   "people": [
+    "嘉柔"
+   ],
+   "all": false,
+   "guide": "故事負責人與當班夥伴來講述今日內容",
+   "status": "已安排"
+  },
+  {
+   "id": "T13",
+   "time": "08:20–08:40",
+   "start": "08:20",
+   "end": "08:40",
+   "phase": "前置作業",
+   "segment": "流程排練",
+   "role": "敬拜／分班動線",
+   "people": [],
+   "all": false,
+   "guide": "敬拜及分班動線對焦：敬拜帶領、投影、大小班老師確認曲目、轉場、如廁與點名流程。",
+   "status": "待排班"
+  },
+  {
+   "id": "T14",
+   "time": "08:30–09:00",
+   "start": "08:30",
+   "end": "09:00",
+   "phase": "前置作業",
+   "segment": "流程排練",
+   "role": "Q2Q",
+   "people": [],
+   "all": true,
+   "guide": "前置作業：流程排練",
+   "status": "全體"
+  },
+  {
+   "id": "T15",
+   "time": "08:40–08:50",
+   "start": "08:40",
+   "end": "08:50",
+   "phase": "前置作業",
+   "segment": "敬拜排練",
+   "role": "敬拜",
+   "people": [
+    "佳霓",
+    "Cody"
+   ],
+   "all": false,
+   "guide": "敬拜排練",
+   "status": "已安排"
+  },
+  {
+   "id": "T16",
+   "time": "08:40–08:50",
+   "start": "08:40",
+   "end": "08:50",
+   "phase": "前置作業",
+   "segment": "敬拜排練",
+   "role": "禱告",
+   "people": [
+    "佳霓",
+    "Cody"
+   ],
+   "all": false,
+   "guide": "禱告預備",
+   "status": "已安排"
+  },
+  {
+   "id": "T17",
+   "time": "08:40–08:50",
+   "start": "08:40",
+   "end": "08:50",
+   "phase": "前置作業",
+   "segment": "敬拜排練",
+   "role": "投影",
+   "people": [
+    "Peter"
+   ],
+   "all": false,
+   "guide": "投影預備",
+   "status": "已安排"
+  },
+  {
+   "id": "T18",
+   "time": "09:00–09:30",
+   "start": "09:00",
+   "end": "09:30",
+   "phase": "主日活動",
+   "segment": "接待與陪伴孩子",
+   "role": "門口迎接",
+   "people": [
+    "Iwan",
+    "嘉柔",
+    "Abby"
+   ],
+   "all": false,
+   "guide": "1. 夥伴在廁所門口迎接進來的孩子們",
+   "status": "已安排"
+  },
+  {
+   "id": "T19",
+   "time": "09:00–09:30",
+   "start": "09:00",
+   "end": "09:30",
+   "phase": "主日活動",
+   "segment": "接待與陪伴孩子",
+   "role": "陪伴孩子",
+   "people": [],
+   "all": true,
+   "guide": "2. 在孩子玩玩具時，主動認識孩子並陪伴他們",
+   "status": "全體"
+  },
+  {
+   "id": "T20",
+   "time": "09:00–09:30",
+   "start": "09:00",
+   "end": "09:30",
+   "phase": "主日活動",
+   "segment": "接待與陪伴孩子",
+   "role": "一樓迎接",
+   "people": [
+    "育慈",
+    "Cindy"
+   ],
+   "all": false,
+   "guide": "3. 一樓歡迎來到的家庭與孩子",
+   "status": "已安排"
+  },
+  {
+   "id": "T21",
+   "time": "09:30–09:35",
+   "start": "09:30",
+   "end": "09:35",
+   "phase": "主日活動",
+   "segment": "敬拜預備（收玩具）",
+   "role": "全體",
+   "people": [],
+   "all": true,
+   "guide": "提醒孩子收拾玩具、回到集合區；老師陪伴孩子預備進入敬拜。",
+   "status": "全體"
+  },
+  {
+   "id": "T22",
+   "time": "09:35–09:50",
+   "start": "09:35",
+   "end": "09:50",
+   "phase": "主日活動",
+   "segment": "敬拜",
+   "role": "敬拜帶領",
+   "people": [
+    "佳霓",
+    "Cody"
+   ],
+   "all": false,
+   "guide": "帶領孩子唱詩敬拜；全體老師協助孩子參與、照顧新朋友並留意現場安全。",
+   "status": "已安排"
+  },
+  {
+   "id": "T23",
+   "time": "09:50–09:55",
+   "start": "09:50",
+   "end": "09:55",
+   "phase": "主日活動",
+   "segment": "奉獻與禱告",
+   "role": "奉獻帶領",
+   "people": [
+    "佳霓"
+   ],
+   "all": false,
+   "guide": "以簡短、清楚的引導說明奉獻及帶領禱告；孩子可自由回應，不強迫奉獻。",
+   "status": "已安排"
+  },
+  {
+   "id": "T24",
+   "time": "09:55–10:00",
+   "start": "09:55",
+   "end": "10:00",
+   "phase": "主日活動",
+   "segment": "分班上廁所",
+   "role": "分班引導／廁所動線",
+   "people": [
+    "Iwan"
+   ],
+   "all": false,
+   "guide": "大小班引導分流與如廁、洗手；老師核對孩子人數並陪同進入各班，留意接送及安全動線。",
+   "status": "已安排"
+  },
+  {
+   "id": "T25",
+   "time": "10:00–10:25",
+   "start": "10:00",
+   "end": "10:25",
+   "phase": "主日活動",
+   "segment": "故事時間",
+   "role": "大班故事",
+   "people": [
+    "Abby"
+   ],
+   "all": false,
+   "guide": "大班孩子集合後，一起帶入大班教室，按著名牌袋子顏色分隊入座",
+   "status": "已安排"
+  },
+  {
+   "id": "T26",
+   "time": "10:00–10:25",
+   "start": "10:00",
+   "end": "10:25",
+   "phase": "主日活動",
+   "segment": "故事時間",
+   "role": "小班故事",
+   "people": [
+    "嘉柔"
+   ],
+   "all": false,
+   "guide": "需先排好椅子，按照孩子名牌帶子顏色依序入座",
+   "status": "已安排"
+  },
+  {
+   "id": "T27",
+   "time": "10:25–11:00",
+   "start": "10:25",
+   "end": "11:00",
+   "phase": "主日活動",
+   "segment": "勞作時間",
+   "role": "大班勞作",
+   "people": [
+    "育慈"
+   ],
+   "all": false,
+   "guide": "需先放置好桌子，依照分隊依序入座，最後請孩子協助整理環境",
+   "status": "已安排"
+  },
+  {
+   "id": "T28",
+   "time": "10:25–11:00",
+   "start": "10:25",
+   "end": "11:00",
+   "phase": "主日活動",
+   "segment": "勞作時間",
+   "role": "小班勞作",
+   "people": [
+    "秀秀"
+   ],
+   "all": false,
+   "guide": "需先放置好桌子，依照顏色分配依序入座，最後請孩子協助整理環境",
+   "status": "已安排"
+  },
+  {
+   "id": "T29",
+   "time": "11:00–11:10",
+   "start": "11:00",
+   "end": "11:10",
+   "phase": "主日活動",
+   "segment": "結束與接送",
+   "role": "唱名",
+   "people": [
+    "Peter",
+    "辰翰"
+   ],
+   "all": false,
+   "guide": "按著門口老師唱名，協助在教室內唱名，讓孩子可以知道父母來接送",
+   "status": "已安排"
+  },
+  {
+   "id": "T30",
+   "time": "11:00–11:10",
+   "start": "11:00",
+   "end": "11:10",
+   "phase": "主日活動",
+   "segment": "結束與接送",
+   "role": "迎接家長",
+   "people": [
+    "Iwan",
+    "嘉柔",
+    "Abby"
+   ],
+   "all": false,
+   "guide": "迎接家長",
+   "status": "已安排"
+  },
+  {
+   "id": "T31",
+   "time": "11:00–11:10",
+   "start": "11:00",
+   "end": "11:10",
+   "phase": "主日活動",
+   "segment": "結束與接送",
+   "role": "廁所門口",
+   "people": [
+    "秀秀"
+   ],
+   "all": false,
+   "guide": "廁所門口老師：避免未叫到的孩子離開",
+   "status": "已安排"
+  },
+  {
+   "id": "T34",
+   "time": "11:00–11:20",
+   "start": "11:00",
+   "end": "11:20",
+   "phase": "結束／平行任務",
+   "segment": "當天值日生",
+   "role": "值日生",
+   "people": [
+    "幸典",
+    "嘉柔",
+    "Abby"
+   ],
+   "all": false,
+   "guide": "平行進行：環境最終確認、倒垃圾與物品歸位；子母車鎖頭密碼請向主責確認。",
+   "status": "已安排"
+  },
+  {
+   "id": "T32",
+   "time": "11:10–11:20",
+   "start": "11:10",
+   "end": "11:20",
+   "phase": "結束",
+   "segment": "環境整理",
+   "role": "全體",
+   "people": [],
+   "all": true,
+   "guide": "協助所有東西歸位（桌椅、勞作工具、玩具及書籍）、擦拭桌面、環境清潔。",
+   "status": "全體"
+  },
+  {
+   "id": "T33",
+   "time": "11:20–11:40",
+   "start": "11:20",
+   "end": "11:40",
+   "phase": "結束",
+   "segment": "Debrief",
+   "role": "全體",
+   "people": [],
+   "all": true,
+   "guide": "集合回顧今日主日：孩子狀態、需關心的家庭、流程及夥伴配搭；記錄一項下週可調整的事。",
+   "status": "全體"
+  }
+ ],
+ "roster": [
+  "Deborah",
+  "Iwan",
+  "Sunny",
+  "小天",
+  "奕瑄",
+  "思涵",
+  "意潔",
+  "秀秀",
+  "育慈",
+  "辰翰",
+  "阿雯",
+  "幸典",
+  "Cody",
+  "Joe",
+  "Abby",
+  "Cindy",
+  "Peter",
+  "嘉柔",
+  "泡芙",
+  "佳霓",
+  "Anita",
+  "Amy"
+ ],
+ "extra_names": [
+  "Tina"
+ ],
+ "weeks": [
+  {
+   "when": "本週",
+   "date": "2026/12/27",
+   "weekday": "日",
+   "found": true,
+   "label": "第四週 12/27",
+   "scripture": "馬太福音 3:13-17, 馬可福音 1:9-20, 路加福音 4:1-24, 約翰福音 1:1-34",
+   "slides": "",
+   "shared": [
+    {
+     "role": "Lead",
+     "text": "Ab",
+     "people": [
+      "Abby"
+     ]
+    },
+    {
+     "role": "Gatekeeper",
+     "text": "幸典",
+     "people": [
+      "幸典"
+     ]
+    },
+    {
+     "role": "開場/破冰",
+     "text": "辰翰",
+     "people": [
+      "辰翰"
+     ]
+    },
+    {
+     "role": "敬拜",
+     "text": "佳霓、Cody",
+     "people": [
+      "佳霓",
+      "Cody"
+     ]
+    },
+    {
+     "role": "奉獻",
+     "text": "佳霓",
+     "people": [
+      "佳霓"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "label": "大班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "Ab",
+       "people": [
+        "Abby"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "育慈",
+       "people": [
+        "育慈"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "辰翰、佳霓",
+       "people": [
+        "辰翰",
+        "佳霓"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "小班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "嘉柔",
+       "people": [
+        "嘉柔"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "秀秀",
+       "people": [
+        "秀秀"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "Cody、Peter",
+       "people": [
+        "Cody",
+        "Peter"
+       ]
+      }
+     ]
+    }
+   ],
+   "tab": "十二月 班表"
+  },
+  {
+   "when": "下週",
+   "date": "2027/01/03",
+   "weekday": "日",
+   "found": true,
+   "label": "第一週 01/03",
+   "scripture": "創世記 3:1–10、3:21；約翰福音 1:29；馬太福音 3:13–17；羅馬書 5:19；哥林多後書 5:17；希伯來書 4:16",
+   "slides": "",
+   "shared": [
+    {
+     "role": "Lead",
+     "text": "Iwan",
+     "people": [
+      "Iwan"
+     ]
+    },
+    {
+     "role": "Gatekeeper",
+     "text": "Tina",
+     "people": [
+      "Tina"
+     ]
+    },
+    {
+     "role": "開場/破冰敬拜",
+     "text": "Ab",
+     "people": [
+      "Abby"
+     ]
+    },
+    {
+     "role": "奉獻",
+     "text": "Iwan",
+     "people": [
+      "Iwan"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "label": "大班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "奕瑄",
+       "people": [
+        "奕瑄"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "Anita",
+       "people": [
+        "Anita"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "辰翰、Cody",
+       "people": [
+        "辰翰",
+        "Cody"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "小班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "小天",
+       "people": [
+        "小天"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "Cindy",
+       "people": [
+        "Cindy"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "秀秀、Ab",
+       "people": [
+        "秀秀",
+        "Abby"
+       ]
+      }
+     ]
+    }
+   ],
+   "tab": "2701 班表"
+  },
+  {
+   "when": "下下週",
+   "date": "2027/01/10",
+   "weekday": "日",
+   "found": true,
+   "label": "第二週 01/10",
+   "scripture": "創世記 1:1–2:4",
+   "slides": "",
+   "shared": [
+    {
+     "role": "Lead",
+     "text": "小天",
+     "people": [
+      "小天"
+     ]
+    },
+    {
+     "role": "Gatekeeper",
+     "text": "幸典",
+     "people": [
+      "幸典"
+     ]
+    },
+    {
+     "role": "開場/破冰敬拜",
+     "text": "阿雯",
+     "people": [
+      "阿雯"
+     ]
+    },
+    {
+     "role": "奉獻",
+     "text": "小天",
+     "people": [
+      "小天"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "label": "大班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "辰翰",
+       "people": [
+        "辰翰"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "意潔",
+       "people": [
+        "意潔"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "泡芙\n阿雯",
+       "people": [
+        "泡芙",
+        "阿雯"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "小班",
+     "roles": [
+      {
+       "role": "聖經故事",
+       "text": "嘉柔",
+       "people": [
+        "嘉柔"
+       ]
+      },
+      {
+       "role": "勞作",
+       "text": "Deborah",
+       "people": [
+        "Deborah"
+       ]
+      },
+      {
+       "role": "支持夥伴",
+       "text": "思涵、秀秀\n小天",
+       "people": [
+        "思涵",
+        "秀秀",
+        "小天"
+       ]
+      }
+     ]
+    }
+   ],
+   "tab": "2701 班表"
+  }
+ ]
+}
