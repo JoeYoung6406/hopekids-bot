@@ -176,8 +176,7 @@ def build_flex(data):
                     "style": "primary",
                     "color": INK,
                     "height": "sm",
-                    "action": {"type": "uri", "label": "查看完整服事表",
-                               "uri": SERVE_PAGE_URL},
+                    "action": {"type": "uri", "label": "服事表", "uri": SERVE_PAGE_URL},
                 },
                 {
                     "type": "button",
